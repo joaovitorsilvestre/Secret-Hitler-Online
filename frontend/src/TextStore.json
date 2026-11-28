@@ -2,19 +2,19 @@
     "alert": {
         "roles": {
             "hitler": {
-                "1": "You win if you are successfully elected chancellor once 3 fascist policies are on the board, or if the board fills with fascist policies.",
-                "2": "You lose if the board fills with liberal policies or if you are executed.",
-                "3": "Try to gain trust and rely on the other fascists to open opportunities for you."
+                "1": "Você vence se for eleito chanceler quando houver 3 políticas fascistas no tabuleiro ou se o tabuleiro for preenchido com políticas fascistas.",
+                "2": "Você perde se o tabuleiro for preenchido com políticas liberais ou se for executado.",
+                "3": "Tente conquistar a confiança dos outros e conte com os fascistas para criar oportunidades para você."
             },
             "fascist": {
-                "1": "You win if Hitler is successfully elected chancellor once 3 fascist policies are on the board, or if the board fills with fascist policies.",
-                "2": "You lose if the board fills with liberal policies or if Hitler is executed.",
-                "3": "Keep suspicion off of Hitler and look for ways to throw confusion into the game."
+                "1": "Você vence se Hitler for eleito chanceler quando houver 3 políticas fascistas no tabuleiro ou se o tabuleiro for preenchido com políticas fascistas.",
+                "2": "Você perde se o tabuleiro for preenchido com políticas liberais ou se Hitler for executado.",
+                "3": "Afaste as suspeitas de Hitler e procure maneiras de confundir os outros jogadores."
             },
             "liberal": {
-                "1": "You win if the board fills with liberal policies, or if Hitler is executed.",
-                "2": "You lose if the board fills with fascist policies, or if Hitler is elected chancellor after 3 fascist policies are passed.",
-                "3": "Keep your eyes open and look for suspicious actions. Suss out Hitler, and remember that anyone might be lying!"
+                "1": "Você vence se o tabuleiro for preenchido com políticas liberais ou se Hitler for executado.",
+                "2": "Você perde se o tabuleiro for preenchido com políticas fascistas ou se Hitler for eleito chanceler após a promulgação de 3 políticas fascistas.",
+                "3": "Fique atento a ações suspeitas. Descubra quem é Hitler e lembre-se de que qualquer pessoa pode estar mentindo!"
             }
         }
     }

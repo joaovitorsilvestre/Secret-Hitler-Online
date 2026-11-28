@@ -16,6 +16,7 @@ import IconBusy from "../assets/player-icon-busy.png";
 import YesVote from "../assets/player-icon-ja.png";
 import NoVote from "../assets/player-icon-nein.png";
 import portraits, {portraitsAltText} from "../assets";
+import {roleLabel} from "../i18n/ptBR";
 
 const LIBERAL = "LIBERAL";
 const FASCIST = "FASCIST";
@@ -116,7 +117,7 @@ class Player extends Component {
      */
     getAltText() {
         if (this.props.showRole) {
-            return this.getNameWithYouTag() + this.capitalizeFirstOnly(this.props.role);
+            return this.getNameWithYouTag() + ". Papel: " + roleLabel(this.props.role) + ".";
         } else {
             return this.getNameWithYouTag();
         }
@@ -127,7 +128,7 @@ class Player extends Component {
      */
     getNameWithYouTag() {
         if (this.props.isUser) {
-            return this.props.name + " (you)";
+            return this.props.name + " (você)";
         } else {
             return this.props.name;
         }
@@ -156,7 +157,7 @@ class Player extends Component {
                     <p id="player-identity-label"
                        className={this.getRoleClass() + this.getClassName() + " force-update"}
                     >
-                        {this.capitalizeFirstOnly(this.props.role)}
+                        {roleLabel(this.props.role)}
                     </p>
                 </>
         }
@@ -218,11 +219,11 @@ class Player extends Component {
 
 Player.defaultProps = {
     isBusy: false,
-    name: "Name Here",
+    name: "Nome",
     role: "FASCIST",
     showRole: true,
     disabled: false,
-    disabledText: "EXECUTED",
+    disabledText: "EXECUTADO",
     useAsButton: false,
     isSelected: false,
     onClick: () => {},

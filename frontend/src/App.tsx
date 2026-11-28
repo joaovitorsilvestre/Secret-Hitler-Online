@@ -376,7 +376,7 @@ class App extends Component<{}, AppState> {
     ) {
       if (this.failedConnections >= 1) {
         // Only show the error bar if the first attempt has failed.
-        this.showSnackBar("Lost connection to the server: retrying...");
+        this.showSnackBar("Conexão com o servidor perdida. Tentando novamente...");
         ReactGA.event({
           category: "Lost Server Connection",
           action: "User lost connection to the server. (>1 attempts)",
@@ -391,7 +391,7 @@ class App extends Component<{}, AppState> {
       this.setState({
         joinName: this.state.name,
         joinLobby: this.state.lobby,
-        joinError: "Disconnected from the lobby.",
+        joinError: "Você foi desconectado da sala.",
         page: PAGE.LOGIN,
       });
       ReactGA.event({
@@ -499,7 +499,7 @@ class App extends Component<{}, AppState> {
       this.websocket.send(JSON.stringify(data));
     } else {
       this.showSnackBar(
-        "Could not connect to the server. Try refreshing the page if this happens again."
+        "Não foi possível conectar ao servidor. Atualize a página se isso acontecer novamente."
       );
     }
   }
@@ -554,7 +554,7 @@ class App extends Component<{}, AppState> {
    * Attempts to connect to the lobby via websocket.
    */
   onClickJoin = () => {
-    this.setState({ joinError: "Connecting..." });
+    this.setState({ joinError: "Conectando..." });
     this.tryLogin(this.state.joinName, this.state.joinLobby)
       .then((response) => {
         if (!response.ok) {
@@ -562,7 +562,7 @@ class App extends Component<{}, AppState> {
             console.log("Response is not ok");
           }
           if (response.status === 404) {
-            this.setState({ joinError: "The lobby could not be found." });
+            this.setState({ joinError: "A sala não foi encontrada." });
             ReactGA.event({
               category: "Login Failed",
               action: "Lobby not found - User unable to connect.",
@@ -570,22 +570,22 @@ class App extends Component<{}, AppState> {
           } else if (response.status === 403) {
             this.setState({
               joinError:
-                "There is already a user with the name '" +
+                "Já existe um jogador com o nome '" +
                 this.state.joinName +
-                "' in the lobby.",
+                "' nesta sala.",
             });
             ReactGA.event({
               category: "Login Failed",
               action: "Duplicate name - User unable to connect.",
             });
           } else if (response.status === 488) {
-            this.setState({ joinError: "The lobby is currently in a game." });
+            this.setState({ joinError: "A sala está em uma partida." });
             ReactGA.event({
               category: "Login Failed",
               action: "Ongoing game - User unable to connect.",
             });
           } else if (response.status === 489) {
-            this.setState({ joinError: "The lobby is currently full." });
+            this.setState({ joinError: "A sala está cheia." });
             ReactGA.event({
               category: "Login Failed",
               action: "Lobby full - User unable to connect.",
@@ -593,7 +593,7 @@ class App extends Component<{}, AppState> {
           } else {
             this.setState({
               joinError:
-                "There was an error connecting to the server. Please try again.",
+                "Ocorreu um erro ao conectar ao servidor. Tente novamente.",
             });
             ReactGA.event({
               category: "Login Failed",
@@ -607,7 +607,7 @@ class App extends Component<{}, AppState> {
           ) {
             this.setState({
               joinError:
-                "There was an error connecting to the server. Please try again.",
+                "Ocorreu um erro ao conectar ao servidor. Tente novamente.",
             });
           } else {
             // Save the username and lobby login
@@ -619,7 +619,7 @@ class App extends Component<{}, AppState> {
       .catch(() => {
         this.setState({
           joinError:
-            "There was an error contacting the server. Please wait and try again.",
+            "Ocorreu um erro ao contatar o servidor. Aguarde e tente novamente.",
         });
       });
   };
@@ -628,7 +628,7 @@ class App extends Component<{}, AppState> {
    * Attempts to connect to the server and create a new lobby, and then opens a connection to the lobby.
    */
   onClickCreateLobby = () => {
-    this.setState({ createLobbyError: "Connecting..." });
+    this.setState({ createLobbyError: "Conectando..." });
     this.tryCreateLobby()
       .then((response) => {
         if (response.ok) {
@@ -637,7 +637,7 @@ class App extends Component<{}, AppState> {
               // if the connection failed
               this.setState({
                 createLobbyError:
-                  "There was an error connecting to the server. Please try again.",
+                  "Ocorreu um erro ao conectar ao servidor. Tente novamente.",
               });
               ReactGA.event({
                 category: "Lobby Creation Failed",
@@ -656,7 +656,7 @@ class App extends Component<{}, AppState> {
         } else {
           this.setState({
             createLobbyError:
-              "There was an error connecting to the server. Please try again.",
+              "Ocorreu um erro ao conectar ao servidor. Tente novamente.",
           });
           ReactGA.event({
             category: "Lobby Creation Failed",
@@ -667,7 +667,7 @@ class App extends Component<{}, AppState> {
       .catch(() => {
         this.setState({
           createLobbyError:
-            "There was an error connecting to the server. Please try again.",
+            "Ocorreu um erro ao conectar ao servidor. Tente novamente.",
         });
         ReactGA.event({
           category: "Lobby Creation Failed",
@@ -692,9 +692,9 @@ class App extends Component<{}, AppState> {
 
                     </div>
                     */}
-          <h2>JOIN A GAME</h2>
+          <h2>ENTRAR EM UMA PARTIDA</h2>
           <MaxLengthTextField
-            label={"Lobby"}
+            label={"Sala"}
             onChange={this.updateJoinLobby}
             value={this.state.joinLobby}
             maxLength={LOBBY_CODE_LENGTH}
@@ -703,7 +703,7 @@ class App extends Component<{}, AppState> {
           />
 
           <MaxLengthTextField
-            label={"Your Name"}
+            label={"Seu nome"}
             onChange={this.updateJoinName}
             value={this.state.joinName}
             maxLength={12}
@@ -713,14 +713,14 @@ class App extends Component<{}, AppState> {
             onClick={this.onClickJoin}
             disabled={!this.shouldJoinButtonBeEnabled()}
           >
-            JOIN
+            ENTRAR
           </button>
         </div>
         <br />
         <div>
-          <h2>CREATE A LOBBY</h2>
+          <h2>CRIAR UMA SALA</h2>
           <MaxLengthTextField
-            label={"Your Name"}
+            label={"Seu nome"}
             onChange={this.updateCreateLobbyName}
             value={this.state.createLobbyName}
             maxLength={12}
@@ -730,17 +730,17 @@ class App extends Component<{}, AppState> {
             onClick={this.onClickCreateLobby}
             disabled={!this.shouldCreateLobbyButtonBeEnabled()}
           >
-            CREATE LOBBY
+            CRIAR SALA
           </button>
         </div>
         <AnnouncementBox>
-          <h2>Announcing: BOTS!</h2>
+          <h2>Novidade: BOTS!</h2>
           <p>
-            You can now start games with only 1-4 players; extra spots will be
-            filled by bots.
+            Agora você pode iniciar partidas com apenas 1 a 4 jogadores; as
+            vagas restantes serão preenchidas por bots.
           </p>
           <p>
-            Bots are still in beta, so{" "}
+            Os bots ainda estão em fase beta, então{" "}
             <a
               href={
                 "https://github.com/ShrimpCryptid/Secret-Hitler-Online/issues/44"
@@ -748,11 +748,11 @@ class App extends Component<{}, AppState> {
               target={"_blank"}
               rel="noreferrer"
             >
-              leave feedback on GitHub!
+              deixe sua opinião no GitHub!
             </a>
           </p>
           <p style={{ fontStyle: "italic", fontSize: "calc(8px + 1vmin)" }}>
-            (Please be nice, they are trying their best.)
+            (Seja gentil, eles estão fazendo o melhor que podem.)
           </p>
         </AnnouncementBox>
         <br />
@@ -775,7 +775,7 @@ class App extends Component<{}, AppState> {
       return (
         <Player
           key={i}
-          name={i === 0 ? name : name + " [Host]"}
+          name={i === 0 ? name : name + " [Anfitrião]"}
           showRole={false}
           icon={this.state.icons[name]}
           isBusy={this.state.icons[name] === defaultPortrait}
@@ -851,7 +851,7 @@ class App extends Component<{}, AppState> {
     (text as HTMLTextAreaElement).select();
     (text as HTMLTextAreaElement).setSelectionRange(0, 999999);
     document.execCommand("copy");
-    this.showSnackBar("Copied!");
+    this.showSnackBar("Copiado!");
   }
 
   showSnackBar(message: string) {
@@ -887,7 +887,7 @@ class App extends Component<{}, AppState> {
           style={{ textAlign: "left", marginLeft: "20px", marginRight: "20px" }}
         >
           <div style={{ display: "flex", flexDirection: "row" }}>
-            <h2>LOBBY CODE: </h2>
+            <h2>CÓDIGO DA SALA: </h2>
             <h2
               style={{ marginLeft: "5px", color: "var(--textColorHighlight)" }}
             >
@@ -896,7 +896,7 @@ class App extends Component<{}, AppState> {
           </div>
 
           <p style={{ marginBottom: "2px" }}>
-            Copy and share this link to invite other players.
+            Copie e compartilhe este link para convidar outros jogadores.
           </p>
           <div
             style={{
@@ -911,20 +911,20 @@ class App extends Component<{}, AppState> {
               readOnly={true}
               value={"https://secret-hitler.online/?lobby=" + this.state.lobby}
             />
-            <button onClick={this.onClickCopy}>COPY</button>
+            <button onClick={this.onClickCopy}>COPIAR</button>
           </div>
 
           <div id={"lobby-lower-container"}>
             <div id={"lobby-player-area-container"}>
               <div id={"lobby-player-text-choose-container"}>
                 <p id={"lobby-player-count-text"}>
-                  Players ({this.state.usernames.length}/10)
+                  Jogadores ({this.state.usernames.length}/10)
                 </p>
                 <button
                   id={"lobby-change-icon-button"}
                   onClick={this.onClickChangeIcon}
                 >
-                  CHANGE ICON
+                  TROCAR ÍCONE
                 </button>
               </div>
               <div id={"lobby-player-container"}>{this.renderPlayerList()}</div>
@@ -932,15 +932,17 @@ class App extends Component<{}, AppState> {
 
             <div id={"lobby-button-container"}>
               {!isVIP && (
-                <p id={"lobby-vip-text"}>Only the VIP can start the game.</p>
+                <p id={"lobby-vip-text"}>
+                  Somente o VIP pode iniciar a partida.
+                </p>
               )}
               <button
                 onClick={this.onClickStartGame}
                 disabled={!isVIP || !this.shouldStartGameBeEnabled()}
               >
-                START GAME
+                INICIAR PARTIDA
               </button>
-              <button onClick={this.onClickLeaveLobby}>LEAVE LOBBY</button>
+              <button onClick={this.onClickLeaveLobby}>SAIR DA SALA</button>
             </div>
             <div id={"lobby-text-container"}>
               <p id={"lobby-about-text"}>
@@ -951,12 +953,12 @@ class App extends Component<{}, AppState> {
                   target={"_blank"}
                   rel="noopener noreferrer"
                 >
-                  About this project
+                  Sobre este projeto
                 </a>
               </p>
               <br />
               <p id={"lobby-warning-text"}>
-                You can report bugs on the{" "}
+                Você pode relatar erros na{" "}
                 <a
                   href={
                     "https://github.com/ShrimpCryptid/Secret-Hitler-Online/issues"
@@ -964,7 +966,7 @@ class App extends Component<{}, AppState> {
                   rel="noopener noreferrer"
                   target={"_blank"}
                 >
-                  Issues page.
+                  página de Issues.
                 </a>
               </p>
             </div>
@@ -986,9 +988,9 @@ class App extends Component<{}, AppState> {
     if (name === newState.targetUser) {
       this.queueAlert(
         <ButtonPrompt
-          label={"YOU HAVE BEEN EXECUTED"}
+          label={"VOCÊ FOI EXECUTADO"}
           headerText={
-            "Executed players may not speak, vote, or run for office. You should not reveal your identity to the group."
+            "Jogadores executados não podem falar, votar nem ocupar cargos. Você não deve revelar sua identidade ao grupo."
           }
           buttonOnClick={this.hideAlertAndFinish}
         />,
@@ -997,13 +999,13 @@ class App extends Component<{}, AppState> {
     } else {
       this.queueAlert(
         <ButtonPrompt
-          label={"EXECUTION RESULTS"}
+          label={"RESULTADO DA EXECUÇÃO"}
           footerText={
             newState.targetUser +
-            " has been executed. They may no longer speak, vote, or run for office."
+            " foi executado. Esse jogador não pode mais falar, votar nem ocupar cargos."
           }
           buttonOnClick={this.hideAlertAndFinish}
-          buttonText={"OKAY"}
+          buttonText={"OK"}
         >
           <PlayerDisplay
             user={name}
@@ -1131,9 +1133,9 @@ class App extends Component<{}, AppState> {
             );
           }
 
-          this.queueEventUpdate("CHANCELLOR NOMINATION");
+          this.queueEventUpdate("NOMEAÇÃO DO CHANCELER");
           this.queueStatusMessage(
-            "Waiting for president to nominate a chancellor."
+            "Aguardando o presidente nomear um chanceler."
           );
 
           if (isPresident) {
@@ -1147,8 +1149,8 @@ class App extends Component<{}, AppState> {
 
         case STATE_CHANCELLOR_VOTING:
           this.setState({ statusBarText: "" });
-          this.queueEventUpdate("VOTING");
-          this.queueStatusMessage("Waiting for all players to vote.");
+          this.queueEventUpdate("VOTAÇÃO");
+          this.queueStatusMessage("Aguardando todos os jogadores votarem.");
           // Check if the player is dead or has already voted-- if so, do not show the voting prompt.
           if (
             newState.players[name][PLAYER_IS_ALIVE] &&
@@ -1169,12 +1171,12 @@ class App extends Component<{}, AppState> {
         case STATE_LEGISLATIVE_PRESIDENT:
           // The vote completed, so show the votes.
           this.addAnimationToQueue(() => this.showVotes(newState));
-          this.queueEventUpdate("LEGISLATIVE SESSION");
+          this.queueEventUpdate("SESSÃO LEGISLATIVA");
 
           // TODO: Animate cards being pulled from the draw deck for all users.
 
           this.queueStatusMessage(
-            "Waiting for the president to choose a policy to discard."
+            "Aguardando o presidente escolher uma política para descartar."
           );
 
           if (isPresident) {
@@ -1193,7 +1195,7 @@ class App extends Component<{}, AppState> {
 
         case STATE_LEGISLATIVE_CHANCELLOR:
           this.queueStatusMessage(
-            "Waiting for the chancellor to choose a policy to enact."
+            "Aguardando o chanceler escolher uma política para promulgar."
           );
           if (isChancellor) {
             if (!newState.chancellorChoices) {
@@ -1218,7 +1220,7 @@ class App extends Component<{}, AppState> {
 
         case STATE_LEGISLATIVE_PRESIDENT_VETO:
           this.queueStatusMessage(
-            "Chancellor has motioned to veto the agenda. Waiting for the president to decide."
+            "O chanceler propôs vetar a pauta. Aguardando a decisão do presidente."
           );
           if (isPresident) {
             this.queueAlert(
@@ -1232,7 +1234,7 @@ class App extends Component<{}, AppState> {
           break;
 
         case STATE_PP_PEEK:
-          this.queueEventUpdate("PRESIDENTIAL POWER");
+          this.queueEventUpdate("PODER PRESIDENCIAL");
           if (isPresident) {
             if (!newState.peek) {
               throw new Error("Peek policies not found.");
@@ -1246,26 +1248,26 @@ class App extends Component<{}, AppState> {
             );
           } else {
             this.queueStatusMessage(
-              "Peek: President is previewing the next 3 policies."
+              "Espionagem: o presidente está vendo as próximas 3 políticas."
             );
           }
           break;
 
         case STATE_PP_ELECTION:
-          this.queueEventUpdate("PRESIDENTIAL POWER");
+          this.queueEventUpdate("PODER PRESIDENCIAL");
           if (isPresident) {
             this.queueAlert(
               SelectSpecialElectionPrompt(name, newState, this.sendWSCommand)
             );
           } else {
             this.queueStatusMessage(
-              "Special Election: President is choosing the next president."
+              "Eleição especial: o presidente está escolhendo o próximo presidente."
             );
           }
           break;
 
         case STATE_PP_EXECUTION:
-          this.queueEventUpdate("PRESIDENTIAL POWER");
+          this.queueEventUpdate("PODER PRESIDENCIAL");
           if (isPresident) {
             this.queueAlert(
               SelectExecutionPrompt(name, newState, this.sendWSCommand),
@@ -1273,20 +1275,20 @@ class App extends Component<{}, AppState> {
             );
           } else {
             this.queueStatusMessage(
-              "Execution: President is choosing a player to execute."
+              "Execução: o presidente está escolhendo um jogador para executar."
             );
           }
           break;
 
         case STATE_PP_INVESTIGATE:
-          this.queueEventUpdate("PRESIDENTIAL POWER");
+          this.queueEventUpdate("PODER PRESIDENCIAL");
           if (isPresident) {
             this.queueAlert(
               SelectInvestigationPrompt(name, newState, this.sendWSCommand)
             );
           } else {
             this.queueStatusMessage(
-              "Investigation: President is choosing a player to investigate."
+              "Investigação: o presidente está escolhendo um jogador para investigar."
             );
           }
           break;
@@ -1299,15 +1301,15 @@ class App extends Component<{}, AppState> {
                 console.log("Special Election Alert: " + newState.targetUser);
                 this.queueAlert(
                   <ButtonPrompt
-                    label={"SPECIAL ELECTION"}
+                    label={"ELEIÇÃO ESPECIAL"}
                     footerText={
                       newState[PARAM_PRESIDENT] +
-                      " has chosen " +
+                      " escolheu " +
                       newState.targetUser +
-                      " to be the next president." +
-                      "\nThe normal presidential order will resume after the next round."
+                      " como próximo presidente." +
+                      "\nA ordem presidencial normal será retomada após a próxima rodada."
                     }
-                    buttonText={"OKAY"}
+                    buttonText={"OK"}
                     buttonOnClick={this.hideAlertAndFinish}
                   >
                     <PlayerDisplay
@@ -1329,18 +1331,18 @@ class App extends Component<{}, AppState> {
               if (!isPresident) {
                 let isTarget = newState.targetUser === name;
                 let footerText = isTarget
-                  ? `You have been investigated by ${newState[PARAM_PRESIDENT]}. The president now knows your party affiliation.`
-                  : `${newState.targetUser} has been investigated by ${newState[PARAM_PRESIDENT]}. The president now knows their party affiliation.`;
+                  ? `Você foi investigado por ${newState[PARAM_PRESIDENT]}. O presidente agora conhece sua filiação partidária.`
+                  : `${newState.targetUser} foi investigado por ${newState[PARAM_PRESIDENT]}. O presidente agora conhece a filiação partidária desse jogador.`;
                 this.queueAlert(
                   <ButtonPrompt
-                    label={"INVESTIGATION RESULTS"}
+                    label={"RESULTADO DA INVESTIGAÇÃO"}
                     // If target: You have been investigated by [President Name].
                     //            The president now knows your party affiliation.
                     // If not target: [Target Name] has been investigated by [President Name].
                     //                The president now knows their party affiliation.
                     footerText={footerText}
                     buttonOnClick={this.hideAlertAndFinish}
-                    buttonText={"OKAY"}
+                    buttonText={"OK"}
                   >
                     <PlayerDisplay
                       user={name}
@@ -1361,7 +1363,7 @@ class App extends Component<{}, AppState> {
           }
 
           this.queueStatusMessage(
-            "Waiting for the president to end their term."
+            "Aguardando o presidente encerrar seu mandato."
           );
           break;
 
@@ -1427,23 +1429,27 @@ class App extends Component<{}, AppState> {
           if (fascistVictoryElection || fascistVictoryPolicy) {
             players = fascistPlayers.concat(liberalPlayers);
             headerImage = VictoryFascistHeader;
-            headerAlt = "Fascist Victory, written in red with a skull icon.";
+            headerAlt =
+              "Vitória fascista, escrita em vermelho com um ícone de caveira.";
             messageClass = "highlight";
             if (fascistVictoryPolicy) {
-              victoryMessage = "Fascists successfully passed six policies!";
+              victoryMessage =
+                "Os fascistas promulgaram seis políticas com sucesso!";
             } else if (fascistVictoryElection) {
               victoryMessage =
-                "Fascists successfully elected Hitler as chancellor!";
+                "Os fascistas elegeram Hitler como chanceler com sucesso!";
             }
           } else {
             players = liberalPlayers.concat(fascistPlayers);
             headerImage = VictoryLiberalHeader;
-            headerAlt = "Liberal Victory, written in blue with a dove icon.";
+            headerAlt =
+              "Vitória liberal, escrita em azul com um ícone de pomba.";
             messageClass = "highlight-blue";
             if (liberalVictoryPolicy) {
-              victoryMessage = "Liberals successfully passed five policies!";
+              victoryMessage =
+                "Os liberais promulgaram cinco políticas com sucesso!";
             } else if (liberalVictoryExecution) {
-              victoryMessage = "Liberals successfully executed Hitler!";
+              victoryMessage = "Os liberais executaram Hitler com sucesso!";
             }
           }
           if (DEBUG) {
@@ -1470,7 +1476,7 @@ class App extends Component<{}, AppState> {
                       </>
                     );
                   }}
-                  buttonText={"RETURN TO LOBBY"}
+                  buttonText={"VOLTAR À SALA"}
                   buttonOnClick={() => {
                     this.gameOver = false;
                     this.reconnectOnConnectionClosed = true;
@@ -1570,7 +1576,7 @@ class App extends Component<{}, AppState> {
   }
 
   showVotes(newState: GameState) {
-    this.setState({ statusBarText: "Tallying votes..." });
+    this.setState({ statusBarText: "Contando os votos..." });
     setTimeout(() => {
       this.setState({ showVotes: true });
     }, 1000);
@@ -1588,11 +1594,11 @@ class App extends Component<{}, AppState> {
     setTimeout(() => {
       if (yesVotes > noVotes) {
         this.setState({
-          statusBarText: yesVotes + " - " + noVotes + ": Vote passed",
+          statusBarText: yesVotes + " - " + noVotes + ": Votação aprovada",
         });
       } else {
         this.setState({
-          statusBarText: yesVotes + " - " + noVotes + ": Vote failed",
+          statusBarText: yesVotes + " - " + noVotes + ": Votação rejeitada",
         });
       }
     }, 2000);
@@ -1756,7 +1762,7 @@ class App extends Component<{}, AppState> {
                   }}
                 >
                   {" "}
-                  END TERM
+                  ENCERRAR MANDATO
                 </button>
 
                 <PlayerPolicyStatus

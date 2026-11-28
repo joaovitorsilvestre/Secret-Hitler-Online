@@ -38,12 +38,14 @@ class PolicyEnactedAlert extends Component {
   }
 
   render() {
+    const isLiberal = this.props.policyType === LIBERAL;
+    const policyLabel = isLiberal ? "liberal" : "fascista";
     return (
       <ButtonPrompt
         renderLabel={() => {
-          return <h2 className={"left-align"}>POLICY ENACTED</h2>; // aligns text with center
+          return <h2 className={"left-align"}>POLÍTICA PROMULGADA</h2>; // aligns text with center
         }}
-        buttonText={"OKAY"}
+        buttonText={"OK"}
         buttonOnClick={this.props.hideAlert}
       >
         <div id={"policy-enacted-container"}>
@@ -56,30 +58,27 @@ class PolicyEnactedAlert extends Component {
           <img
             id={"policy-enacted-policy"}
             className={this.state.className}
-            src={
-              this.props.policyType === LIBERAL ? LiberalPolicy : FascistPolicy
-            }
+            src={isLiberal ? LiberalPolicy : FascistPolicy}
             alt={
-              "A " +
-                this.props.policyType.toLowerCase() +
-                " policy that was enacted! " +
-                this.props.policyType ===
-              LIBERAL
-                ? "It's printed in blue with a dove insignia on it."
-                : "It's printed in red with a skull insignia on it."
+              "Uma política " +
+              policyLabel +
+              " foi promulgada! " +
+              (isLiberal
+                ? "Ela é azul e tem o símbolo de uma pomba."
+                : "Ela é vermelha e tem o símbolo de uma caveira.")
             }
           />
           <img
             id={"policy-enacted-cover-back"}
             src={FolderCoverBack}
             className={this.state.className}
-            alt={"A manila folder labeled 'New Policy.'"}
+            alt={"Uma pasta parda com o texto 'Nova política'."}
           />
           <img
             id={"policy-enacted-cover-front"}
             src={FolderCoverFront}
             className={this.state.className}
-            alt={"A manila folder labeled 'New Policy.'"}
+            alt={"Uma pasta parda com o texto 'Nova política'."}
           />
         </div>
       </ButtonPrompt>

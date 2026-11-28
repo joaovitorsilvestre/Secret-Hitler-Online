@@ -4,6 +4,7 @@ import DiscardDeck from "../assets/board-discard.png";
 import DrawDeck from "../assets/board-draw.png";
 import PolicyBack from "../assets/board-policy.png";
 import './Deck.css';
+import {deckLabel} from "../i18n/ptBR";
 
 const MAX_CARDS = 17;
 // These two are the final locations for cards in the hide/show states (or the start for the transitions).
@@ -91,7 +92,7 @@ class Deck extends Component {
                     id={"deck-policy"}
                     style={{top: top + "%"}}
                     className={this.cardStates[i]}
-                    alt={"A policy in the " + this.props.deckType.toLowerCase() + " deck."}
+                    alt={"Uma política no baralho de " + deckLabel(this.props.deckType) + "."}
                     key={i}
                 />
             )
@@ -107,7 +108,7 @@ class Deck extends Component {
                 </p>
                 <img id={"deck-base"}
                      src={(this.props.deckType === "DRAW" ? DrawDeck : DiscardDeck)}
-                     alt={"The " + this.props.deckType.toLowerCase() + " deck. (" + this.props.cardCount + " policies)"}/>
+                      alt={"Baralho de " + deckLabel(this.props.deckType) + ". (" + this.props.cardCount + " políticas)"}/>
                 {this.getCards()}
             </div>
         );

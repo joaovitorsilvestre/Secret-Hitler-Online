@@ -44,9 +44,9 @@ class PeekPrompt extends Component<PeekPromptProps, PeekPromptState> {
   render() {
     return (
       <ButtonPrompt
-        label={"PEEK"}
-        headerText={"These are the next three policies in the draw deck."}
-        buttonText={"OKAY"}
+        label={"ESPIONAGEM"}
+        headerText={"Estas são as próximas três políticas do baralho de compra."}
+        buttonText={"OK"}
         buttonOnClick={this.onButtonClick}
         buttonDisabled={this.state.waitingForServer}
       >

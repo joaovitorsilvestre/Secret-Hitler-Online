@@ -69,9 +69,9 @@ class MaxLengthTextField extends Component {
 
 MaxLengthTextField.defaultProps = {
     maxLength: 12, /*Set to -1 to disable.*/
-    label: "Label",
+    label: "Rótulo",
     placeholder: "",
-    textAreaLabel: "Prompt Here",
+    textAreaLabel: "Digite aqui",
     showCharCount: true, /*Shows the remaining characters left (before hitting the maxLength).*/
     forceUpperCase: false /*Set to true to make all character input uppercase.*/
 };

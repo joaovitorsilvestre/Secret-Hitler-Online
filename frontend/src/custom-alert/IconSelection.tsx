@@ -165,17 +165,17 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
       footerContent = () => {
         return (
           <>
-            <h2 style={{ textAlign: "left" }}>EXTRA ICONS:</h2>
+            <h2 style={{ textAlign: "left" }}>ÍCONES EXTRAS:</h2>
             <div id={"locked-icon-text-container"}>
               <p id={"icon-text"} style={{ textAlign: "left" }}>
-                Unlock these {lockedPortraits.length} extra icons by sharing
-                this website! I'd really like for more people to enjoy this
-                game, so this would be a big help.
+                Desbloqueie estes {lockedPortraits.length} ícones extras
+                compartilhando este site! Gostaria muito que mais pessoas
+                conhecessem o jogo, então isso ajudaria bastante.
               </p>
               <TwitterShareButton
                 url={"https://secret-hitler.online!"}
                 options={{
-                  text: "I'm playing #SecretHitlerOnline at",
+                  text: "Estou jogando #SecretHitlerOnline em",
                   size: "large",
                 }}
                 onLoad={this.addTwitterHooks}
@@ -184,7 +184,7 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
                     id={"icon-text"}
                     style={{ color: "var(--textColorLiberal)" }}
                   >
-                    Loading...
+                    Carregando...
                   </p>
                 }
               />
@@ -200,13 +200,13 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
           <>
             <div id={"locked-icon-text-container"}>
               <p>
-                (You unlocked {lockedPortraits.length} extra icons by sharing
-                Secret Hitler Online! Thank you! 💖)
+                (Você desbloqueou {lockedPortraits.length} ícones extras ao
+                compartilhar Secret Hitler Online! Obrigado! 💖)
               </p>
               <TwitterShareButton
                 url={"https://secret-hitler.online!"}
                 options={{
-                  text: "I'm playing #SecretHitlerOnline at",
+                  text: "Estou jogando #SecretHitlerOnline em",
                   size: "large",
                 }}
                 onLoad={this.addTwitterHooks}
@@ -215,7 +215,7 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
                     id={"icon-text"}
                     style={{ color: "var(--textColorLiberal)" }}
                   >
-                    Loading...
+                    Carregando...
                   </p>
                 }
               />
@@ -227,11 +227,11 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
 
     return (
       <ButtonPrompt
-        label={"PLAYER LOOK"}
+        label={"VISUAL DO JOGADOR"}
         renderHeader={() => {
           return (
             <>
-              <p>Choose a look, then press confirm.</p>
+              <p>Escolha um visual e depois pressione confirmar.</p>
               {this.getIconButtonHML(headerPortraits)}
             </>
           );

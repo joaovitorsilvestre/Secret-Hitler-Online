@@ -13,8 +13,8 @@ export default function HelmetMetaData(props) {
 	let description =
 		props.description !== undefined
 			? props.description
-			: "Secret Hitler Online is a free hidden-identity game for up to 10 players, elegantly adapted from the original Secret Hitler. " +
-			  "Play for free in your browser with no ads ever. Can you find and stop the Secret Hitler?";
+			: "Secret Hitler Online é um jogo gratuito de identidade secreta para até 10 jogadores, adaptado do Secret Hitler original. " +
+			  "Jogue gratuitamente no navegador, sempre sem anúncios. Você consegue encontrar e deter o Secret Hitler?";
 	let hashtag =
 		props.hashtag !== undefined ? props.hashtag : "#SecretHitlerOnline";
 	return (
@@ -48,7 +48,7 @@ export default function HelmetMetaData(props) {
 			<meta property="og:description" content={description} />
 			<meta
 				name="keywords"
-				content="Secret Hitler, party game, play, free, online, tabletop simulator, board game"
+				content="Secret Hitler, jogo de festa, jogar, grátis, online, simulador de mesa, jogo de tabuleiro"
 			/>
 		</Helmet>
 	);

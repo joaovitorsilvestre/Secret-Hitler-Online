@@ -65,7 +65,7 @@ class ChancellorLegislativePrompt extends Component<
     } else {
       // veto power is not activated
       this.props.showError(
-        "Veto power is unlocked when there are 5 fascist policies."
+        "O poder de veto é desbloqueado quando há 5 políticas fascistas."
       );
     }
   }
@@ -75,21 +75,21 @@ class ChancellorLegislativePrompt extends Component<
     let props = this.props;
     return (
       <ButtonPrompt
-        label={"LEGISLATIVE SESSION"}
+        label={"SESSÃO LEGISLATIVA"}
         headerText={
-          "Choose a policy to enact. The remaining policy will be discarded."
+          "Escolha uma política para promulgar. A política restante será descartada."
         }
         renderHeader={() => {
           return (
             <>
               <p className={"left-align"}>
-                Choose a policy to enact. The remaining policy will be
-                discarded.
+                Escolha uma política para promulgar. A política restante será
+                descartada.
               </p>
               {props.fascistPolicies === 5 && (
                 <p className={"left-align highlight"}>
-                  Veto power unlocked: If you choose to veto and the president
-                  agrees to the veto, the agenda will be discarded.
+                  Poder de veto desbloqueado: se você optar pelo veto e o
+                  presidente concordar, a pauta será descartada.
                 </p>
               )}
             </>
@@ -103,7 +103,7 @@ class ChancellorLegislativePrompt extends Component<
                   onClick={this.onVetoButtonClick}
                   disabled={this.state.waitingForServer}
                 >
-                  VETO
+                  VETAR
                 </button>
               )}
               <button
@@ -113,7 +113,7 @@ class ChancellorLegislativePrompt extends Component<
                   this.state.waitingForServer
                 }
               >
-                ENACT
+                PROMULGAR
               </button>
             </div>
           );

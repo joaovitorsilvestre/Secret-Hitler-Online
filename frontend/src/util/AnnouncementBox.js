@@ -31,7 +31,7 @@ class AnnouncementBox extends Component {
 }
 
 AnnouncementBox.defaultProps = {
-  headerText: "NEW!"
+  headerText: "NOVO!"
 }
 
 export default AnnouncementBox;

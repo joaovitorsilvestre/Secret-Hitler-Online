@@ -98,21 +98,20 @@ export const SelectNominationPrompt = (
     <SelectPlayerPrompt
       user={user}
       commandType={WSCommandType.NOMINATE_CHANCELLOR}
-      label={"NOMINATION"}
+      label={"NOMEAÇÃO"}
       gameState={gameState}
       sendWSCommand={sendWSCommand}
       renderHeader={() => {
         return (
           <div>
             <p className="left-align">
-              Nominate a player to become the next Chancellor.
+              Nomeie um jogador para ser o próximo chanceler.
             </p>
             <p
               className="left-align highlight"
               hidden={!shouldFascistVictoryWarningBeShown}
             >
-              Fascists will win if Hitler is nominated and voted in as
-              Chancellor!
+              Os fascistas vencerão se Hitler for nomeado e eleito chanceler!
             </p>
           </div>
         );
@@ -145,21 +144,22 @@ export const SelectInvestigationPrompt = (
       commandType={WSCommandType.GET_INVESTIGATION}
       disabledFilter={DISABLE_INVESTIGATED_PLAYERS}
       includeUser={false}
-      label={"INVESTIGATE LOYALTY"}
+      label={"INVESTIGAR LEALDADE"}
       renderHeader={() => {
         return (
           <>
             <p className={"left-align"}>
-              Choose a player and investigate their party alignment. You'll
-              learn if the player is a member of the Fascist or Liberal party,
-              but not their specific role (e.g., Hitler).
+              Escolha um jogador e investigue sua filiação partidária. Você
+              descobrirá se o jogador pertence ao partido Fascista ou Liberal,
+              mas não seu papel específico (por exemplo, Hitler).
             </p>
             <p className={"left-align"}>
-              Players that have been investigated once cannot be investigated
-              again.
+              Jogadores que já foram investigados não podem ser investigados
+              novamente.
             </p>
             <p className={"left-align highlight"}>
-              (Remember that you can lie about the player's party alignment!)
+              (Lembre-se de que você pode mentir sobre a filiação partidária do
+              jogador!)
             </p>
           </>
         );
@@ -181,9 +181,9 @@ export const SelectSpecialElectionPrompt = (
       commandType={WSCommandType.REGISTER_SPECIAL_ELECTION}
       disabledFilter={DISABLE_EXECUTED_PLAYERS}
       includeUser={false}
-      label={"SPECIAL ELECTION"}
+      label={"ELEIÇÃO ESPECIAL"}
       headerText={
-        "Choose any player to become the next president. Once their term is finished, the order continues as normal."
+        "Escolha qualquer jogador para ser o próximo presidente. Quando o mandato terminar, a ordem continuará normalmente."
       }
     />
   );
@@ -202,16 +202,16 @@ export const SelectExecutionPrompt = (
       commandType={WSCommandType.REGISTER_EXECUTION}
       disabledFilter={DISABLE_EXECUTED_PLAYERS}
       includeUser={false}
-      label={"EXECUTION"}
+      label={"EXECUÇÃO"}
       renderHeader={() => {
         return (
           <>
             <p className={"left-align"}>
-              Choose a player to execute. That player can no longer speak, vote,
-              or run for office.
+              Escolha um jogador para executar. Esse jogador não poderá mais
+              falar, votar nem ocupar cargos.
             </p>
             <p className={"left-align highlight"}>
-              The game ends and Liberals win if Hitler is executed.
+              A partida termina e os liberais vencem se Hitler for executado.
             </p>
           </>
         );

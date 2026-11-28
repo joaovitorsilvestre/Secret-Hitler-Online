@@ -71,14 +71,14 @@ class Board extends Component {
                 <div id="board-group" style ={{margin:"4px 10px", position:"relative"}}>
                     <img id="board"
                          src={LiberalBoard}
-                         alt={this.props.numLiberalPolicies + " liberal policies have been passed."}
+                          alt={this.props.numLiberalPolicies + " políticas liberais foram promulgadas."}
                     />
                     <img id="election-tracker"
                          src={ElectionTracker}
                          style={{position:"absolute",
                                  top:"74%", left:"calc(34.2% + " + this.props.electionTracker+"*9.16%)",
                                  width:"3.2%"}}
-                         alt={"Election tracker at position " + this.props.electionTracker + " out of 3."}
+                          alt={"Marcador eleitoral na posição " + this.props.electionTracker + " de 3."}
                     />
                     {this.placeRepeating(this.props.numLiberalPolicies, 5, PolicyLiberal, "policy", "18.2%", "13.54%")}
                 </div>
@@ -87,7 +87,7 @@ class Board extends Component {
                     <img
                       id="board"
                       src={this.getFascistBoard()}
-                      alt={this.props.numFascistPolicies + " fascist policies have been passed."}
+                      alt={this.props.numFascistPolicies + " políticas fascistas foram promulgadas."}
                     />
                     {this.placeRepeating(this.props.numFascistPolicies, 6, PolicyFascist, "policy", "11%", "13.6%")}
                 </div>

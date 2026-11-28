@@ -50,11 +50,11 @@ class PresidentLegislativePrompt extends Component<
   render() {
     return (
       <ButtonPrompt
-        label={"LEGISLATIVE SESSION"}
+        label={"SESSÃO LEGISLATIVA"}
         headerText={
-          "Choose a policy to discard. The remaining policies are given to the chancellor."
+          "Escolha uma política para descartar. As políticas restantes serão entregues ao chanceler."
         }
-        buttonText={"DISCARD"}
+        buttonText={"DESCARTAR"}
         buttonOnClick={this.onButtonClick}
         buttonDisabled={
           this.state.selection === undefined || this.state.waitingForServer

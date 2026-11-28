@@ -6,6 +6,7 @@ import PartyBack from "../assets/party-membership.png";
 import PartyLiberal from "../assets/party-membership-liberal.png";
 import PartyFascist from "../assets/party-membership-fascist.png";
 import { LIBERAL } from "../constants";
+import { partyLabel } from "../i18n/ptBR";
 
 import "./InvestigationAlert.css";
 
@@ -30,8 +31,9 @@ class InvestigationAlert extends Component {
   }
 
   render() {
+    const translatedParty = partyLabel(this.props.party);
     let alt =
-      this.props.target + " is a member of the " + this.props.party + " party.";
+      this.props.target + " pertence ao partido " + translatedParty + ".";
     let cardFrontSrc =
       this.props.party === LIBERAL ? PartyLiberal : PartyFascist;
     let footerClass = this.state.showText
@@ -42,20 +44,20 @@ class InvestigationAlert extends Component {
       : "investigation-container-default";
     return (
       <ButtonPrompt
-        label={"INVESTIGATION RESULTS"}
+        label={"RESULTADO DA INVESTIGAÇÃO"}
         renderFooter={() => {
           return (
             <p id="investigation-text" className={footerClass}>
               {this.props.target +
-                " is a member of the " +
-                this.props.party +
-                " party."}
+                " pertence ao partido " +
+                translatedParty +
+                "."}
             </p>
           );
         }}
         buttonOnClick={this.props.hideAlert}
         buttonDisabled={this.state.disableButton}
-        buttonText={"OKAY"}
+        buttonText={"OK"}
       >
         <div id={"party-card-container"}>
           <img

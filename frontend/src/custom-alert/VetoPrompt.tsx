@@ -36,34 +36,34 @@ class VetoPrompt extends Component<VetoPromptProps, VetoPromptState> {
   render() {
     return (
       <ButtonPrompt
-        label={"LEGISLATIVE VETO"}
+        label={"VETO LEGISLATIVO"}
         renderHeader={() => {
           return (
             <>
               <p className={"left-align"}>
-                The chancellor has requested to veto the agenda.
+                O chanceler solicitou o veto da pauta.
               </p>
               {this.props.electionTracker === 2 && (
                 <p className={"left-align highlight"}>
-                  If the veto is accepted, the top policy on the draw pile will
-                  be automatically enacted.
+                  Se o veto for aceito, a primeira política do baralho de
+                  compra será promulgada automaticamente.
                 </p>
               )}
               {this.props.electionTracker !== 2 && (
                 <p className={"left-align"}>
-                  If the veto is accepted, the remaining policies will be
-                  discarded and the election tracker will advance by 1.
+                  Se o veto for aceito, as políticas restantes serão descartadas
+                  e o marcador eleitoral avançará uma posição.
                 </p>
               )}
               <p className={"left-align"}>
-                Otherwise, the chancellor will be required to enact a policy as
-                normal.
+                Caso contrário, o chanceler terá que promulgar uma política
+                normalmente.
               </p>
               <br />
             </>
           );
         }}
-        footerText={"Accept the veto?"}
+        footerText={"Aceitar o veto?"}
         renderButton={() => {
           return (
             <>
@@ -71,13 +71,13 @@ class VetoPrompt extends Component<VetoPromptProps, VetoPromptState> {
                 onClick={() => this.onButtonClick(false)}
                 disabled={this.state.waitingForServer}
               >
-                REJECT
+                REJEITAR
               </button>
               <button
                 onClick={() => this.onButtonClick(true)}
                 disabled={this.state.waitingForServer}
               >
-                ACCEPT
+                ACEITAR
               </button>
             </>
           );

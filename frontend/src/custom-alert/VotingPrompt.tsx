@@ -97,7 +97,7 @@ class VotingPrompt extends Component<VotingPromptProps, VotingPromptState> {
     let presidentName = this.props.gameState[PARAM_PRESIDENT];
     return (
       <ButtonPrompt
-        label={"VOTING"}
+        label={"VOTAÇÃO"}
         renderHeader={() => {
           return (
             <>
@@ -112,13 +112,13 @@ class VotingPrompt extends Component<VotingPromptProps, VotingPromptState> {
 
               <p className="left-align">
                 {presidentName +
-                  " has nominated " +
+                  " nomeou " +
                   chancellorName +
-                  " as chancellor."}
+                  " como chanceler."}
               </p>
               <p className="left-align">
                 {
-                  "Vote on whether you want this government to proceed; The vote passes if over 50% of the votes are yes."
+                  "Vote para decidir se este governo deve prosseguir. A votação é aprovada se mais de 50% dos votos forem favoráveis."
                 }
               </p>
 
@@ -127,14 +127,14 @@ class VotingPrompt extends Component<VotingPromptProps, VotingPromptState> {
               {this.props.gameState.fascistPolicies >= 3 && (
                 <p className="highlight left-align">
                   {
-                    "Fascists will win if Hitler is successfully voted in as chancellor!"
+                    "Os fascistas vencerão se Hitler for eleito chanceler!"
                   }
                 </p>
               )}
               {this.props.gameState.electionTracker === 2 && (
                 <p className="highlight left-align">
                   {
-                    "If this vote fails, the next policy in the draw deck will be immediately enacted."
+                    "Se esta votação for rejeitada, a próxima política do baralho de compra será promulgada imediatamente."
                   }
                 </p>
               )}
@@ -154,7 +154,7 @@ class VotingPrompt extends Component<VotingPromptProps, VotingPromptState> {
               (this.state.selection === "yes" ? "selected " : "")
             } /*Determines if this should be selected.*/
             src={YesVote}
-            alt={"Ja! (Yes)"}
+            alt={"Ja! (Sim)"}
             onClick={() => this.setState({ selection: "yes" })}
           />
           <img
@@ -163,7 +163,7 @@ class VotingPrompt extends Component<VotingPromptProps, VotingPromptState> {
               "selectable " + (this.state.selection === "no" ? "selected " : "")
             }
             src={NoVote}
-            alt={"Nein (No)"}
+            alt={"Nein (Não)"}
             onClick={() => this.setState({ selection: "no" })}
           />
         </div>

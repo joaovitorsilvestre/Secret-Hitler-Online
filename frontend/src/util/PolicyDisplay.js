@@ -10,7 +10,7 @@ class PolicyDisplay extends Component {
 		return (
 			<div id={"legislative-policy-container"}>
 				{this.props.policies.map((value, index) => {
-					let policyName = value === LIBERAL ? "liberal" : "fascist";
+					let policyName = value === LIBERAL ? "liberal" : "fascista";
 					return (
 						<img
 							id={"legislative-policy"}
@@ -25,10 +25,10 @@ class PolicyDisplay extends Component {
 							disabled={!this.props.allowSelection}
 							src={value === LIBERAL ? LiberalPolicy : FascistPolicy} // Toggles fascist/liberal policy
 							alt={
-								"A " +
+								"Uma política " +
 								policyName +
-								" policy." +
-								(this.props.allowSelection ? " Click to select." : "")
+								"." +
+								(this.props.allowSelection ? " Clique para selecionar." : "")
 							}
 						/>
 					);

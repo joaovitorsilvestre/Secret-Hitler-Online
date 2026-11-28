@@ -12,6 +12,7 @@ import RoleFascist3 from "../assets/role-fascist-3.png";
 
 import "./RoleAlert.css";
 import { GameState, Role } from "../types";
+import { roleLabel } from "../i18n/ptBR";
 
 const LiberalImages = [
   RoleLiberal1,
@@ -22,38 +23,38 @@ const LiberalImages = [
   RoleLiberal6,
 ];
 const LiberalImagesAltText = [
-  "Your secret role is LIBERAL. The card shows a bespectacled man with a pipe giving a side-eye.",
-  "Your secret role is LIBERAL. The card shows an elegant woman with curly hair and pearls.",
-  "Your secret role is LIBERAL. The card shows a round-chinned man in a pilgrim-esque hat gazing quizzically at the camera.",
-  "Your secret role is LIBERAL. The card shows a sharp-suited man sporting a fedora and a neatly-trimmed mustache.",
-  "Your secret role is LIBERAL. The card shows an elderly woman with comically large glasses holding a chihuahua.",
-  "Your secret role is LIBERAL. The card shows a woman with a large sun hat and shoulder-length bob smirking.",
+  "Seu papel secreto é LIBERAL. A carta mostra um homem de óculos e cachimbo olhando de lado.",
+  "Seu papel secreto é LIBERAL. A carta mostra uma mulher elegante com cabelos cacheados e pérolas.",
+  "Seu papel secreto é LIBERAL. A carta mostra um homem de queixo arredondado usando um chapéu de peregrino e olhando intrigado para a câmera.",
+  "Seu papel secreto é LIBERAL. A carta mostra um homem de terno elegante, fedora e bigode bem aparado.",
+  "Seu papel secreto é LIBERAL. A carta mostra uma senhora com óculos grandes segurando um chihuahua.",
+  "Seu papel secreto é LIBERAL. A carta mostra uma mulher de cabelo curto usando um grande chapéu de sol e sorrindo de lado.",
 ];
 const HitlerImages = [RoleHitler];
 const HitlerImagesAltText = [
-  "Your secret role is HITLER. The card shows a crocodile in a suit and WW2 German military hat glaring at the camera.",
+  "Seu papel secreto é HITLER. A carta mostra um crocodilo de terno e chapéu militar alemão da Segunda Guerra Mundial encarando a câmera.",
 ];
 const FascistImages = [RoleFascist1, RoleFascist2, RoleFascist3];
 const FascistImagesAltText = [
-  "Your secret role is FASCIST. The card shows a snake emerging from a suit covered in military medals.",
-  "Your secret role is FASCIST. The card shows an iguana in a German military hat and suit with fangs bared.",
-  "Your secret role is FASCIST. The card shows an iguana in a German military hat and suit with fangs bared.",
+  "Seu papel secreto é FASCISTA. A carta mostra uma cobra saindo de um uniforme coberto de medalhas militares.",
+  "Seu papel secreto é FASCISTA. A carta mostra uma iguana de terno e chapéu militar alemão exibindo as presas.",
+  "Seu papel secreto é FASCISTA. A carta mostra uma iguana de terno e chapéu militar alemão exibindo as presas.",
 ];
 
 const LiberalText = [
-  "You win if the board fills with liberal policies, or if Hitler is executed.",
-  "You lose if the board fills with fascist policies, or if Hitler is elected chancellor after 3 fascist policies are passed.",
-  "Keep your eyes open and look for suspicious actions. Suss out Hitler, and remember that anyone might be lying!",
+  "Você vence se o tabuleiro for preenchido com políticas liberais ou se Hitler for executado.",
+  "Você perde se o tabuleiro for preenchido com políticas fascistas ou se Hitler for eleito chanceler após a promulgação de 3 políticas fascistas.",
+  "Fique atento a ações suspeitas. Descubra quem é Hitler e lembre-se de que qualquer pessoa pode estar mentindo!",
 ];
 const FascistText = [
-  "You win if Hitler is successfully elected chancellor once 3 fascist policies are on the board, or if the board fills with fascist policies.",
-  "You lose if the board fills with liberal policies or if Hitler is executed.",
-  "Keep suspicion off of Hitler and look for ways to throw confusion into the game.",
+  "Você vence se Hitler for eleito chanceler quando houver 3 políticas fascistas no tabuleiro ou se o tabuleiro for preenchido com políticas fascistas.",
+  "Você perde se o tabuleiro for preenchido com políticas liberais ou se Hitler for executado.",
+  "Afaste as suspeitas de Hitler e procure maneiras de confundir os outros jogadores.",
 ];
 const HitlerText = [
-  "You win if you are successfully elected chancellor once 3 fascist policies are on the board, or if the board fills with fascist policies.",
-  "You lose if the board fills with liberal policies or if you are executed.",
-  "Try to gain trust and rely on the other fascists to open opportunities for you.",
+  "Você vence se for eleito chanceler quando houver 3 políticas fascistas no tabuleiro ou se o tabuleiro for preenchido com políticas fascistas.",
+  "Você perde se o tabuleiro for preenchido com políticas liberais ou se for executado.",
+  "Tente conquistar a confiança dos outros e conte com os fascistas para criar oportunidades para você.",
 ];
 
 type RoleAlertProps = {
@@ -115,7 +116,7 @@ class RoleAlert extends Component<RoleAlertProps> {
       <div>
         <div>
           <h2 id="alert-header" className={"left-align"}>
-            YOU ARE: {this.props.role}
+            VOCÊ É: {roleLabel(this.props.role)}
           </h2>
           <img id="role" src={image} alt={alt} />
 
@@ -124,7 +125,7 @@ class RoleAlert extends Component<RoleAlertProps> {
           <p className="highlight left-align">{roleText[2]}</p>
         </div>
 
-        <button onClick={this.props.onClick}>OKAY</button>
+        <button onClick={this.props.onClick}>OK</button>
       </div>
     );
   }

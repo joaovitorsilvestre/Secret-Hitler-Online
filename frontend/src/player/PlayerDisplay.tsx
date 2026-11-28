@@ -37,7 +37,7 @@ export const DISABLE_EXECUTED_PLAYERS = (
   gameState: GameState
 ) => {
   if (!gameState.players[name].alive) {
-    return "EXECUTED";
+    return "EXECUTADO";
   }
   return "";
 };
@@ -55,9 +55,9 @@ export const DISABLE_INVESTIGATED_PLAYERS = (
   gameState: GameState
 ) => {
   if (!gameState.players[name].alive) {
-    return "EXECUTED";
+    return "EXECUTADO";
   } else if (gameState.players[name].investigated) {
-    return "SEARCHED";
+    return "INVESTIGADO";
   }
   return "";
 };
@@ -85,11 +85,11 @@ export const DISABLE_TERM_LIMITED_PLAYERS = (
   }
 
   if (!gameState.players[name].alive) {
-    return "EXECUTED";
+    return "EXECUTADO";
   } else if (gameState.lastChancellor === name) {
-    return "TERM LIMITED";
+    return "MANDATO LIMITADO";
   } else if (gameState.lastPresident === name && livingPlayers > 5) {
-    return "TERM LIMITED";
+    return "MANDATO LIMITADO";
   } else {
     return "";
   }
@@ -264,9 +264,9 @@ export default function PlayerDisplay(
 
         let roleText = "";
         if (playerName === props.gameState[PARAM_CHANCELLOR]) {
-          roleText = "CHANCELLOR";
+          roleText = "CHANCELER";
         } else if (playerName === props.gameState.president) {
-          roleText = "PRESIDENT";
+          roleText = "PRESIDENTE";
         }
 
         const disabledText = props.playerDisabledFilter!(
