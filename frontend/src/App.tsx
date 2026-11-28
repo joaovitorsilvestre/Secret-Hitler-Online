@@ -679,7 +679,7 @@ class App extends Component<{}, AppState> {
   renderLoginPage() {
     return (
       <div className="App">
-        <header className="App-header">SECRET-HITLER.ONLINE</header>
+        <header className="App-header">SECRET-HITLER.FAMILIASOUSA.COM.BR</header>
         <br />
         <div style={{ textAlign: "center" }}>
           {/** TODO: Add reusable announcement component. 
@@ -877,7 +877,7 @@ class App extends Component<{}, AppState> {
       this.state.usernames[0] === this.state.name;
     return (
       <div className="App">
-        <header className="App-header">SECRET-HITLER.ONLINE</header>
+        <header className="App-header">SECRET-HITLER.FAMILIASOUSA.COM.BR</header>
 
         <CustomAlert show={this.state.showAlert}>
           {this.state.alertContent}
@@ -909,7 +909,10 @@ class App extends Component<{}, AppState> {
             <textarea
               id="linkText"
               readOnly={true}
-              value={"https://secret-hitler.online/?lobby=" + this.state.lobby}
+              value={
+                "https://secret-hitler.familiasousa.com.br/?lobby=" +
+                this.state.lobby
+              }
             />
             <button onClick={this.onClickCopy}>COPIAR</button>
           </div>
@@ -1707,7 +1710,7 @@ class App extends Component<{}, AppState> {
   renderGamePage() {
     return (
       <div className="App" style={{ textAlign: "center" }}>
-        <header className="App-header">SECRET-HITLER.ONLINE</header>
+        <header className="App-header">SECRET-HITLER.FAMILIASOUSA.COM.BR</header>
 
         <CustomAlert show={this.state.showAlert}>
           {this.state.alertContent}

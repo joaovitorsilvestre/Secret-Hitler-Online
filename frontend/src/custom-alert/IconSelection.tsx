@@ -173,7 +173,7 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
                 conhecessem o jogo, então isso ajudaria bastante.
               </p>
               <TwitterShareButton
-                url={"https://secret-hitler.online!"}
+                url={"https://secret-hitler.familiasousa.com.br"}
                 options={{
                   text: "Estou jogando #SecretHitlerOnline em",
                   size: "large",
@@ -204,7 +204,7 @@ class IconSelection extends Component<IconSelectionProps, IconSelectionState> {
                 compartilhar Secret Hitler Online! Obrigado! 💖)
               </p>
               <TwitterShareButton
-                url={"https://secret-hitler.online!"}
+                url={"https://secret-hitler.familiasousa.com.br"}
                 options={{
                   text: "Estou jogando #SecretHitlerOnline em",
                   size: "large",

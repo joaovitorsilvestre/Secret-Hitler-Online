@@ -22,7 +22,7 @@ estão.
 
 ### Preservar
 
-- `Secret Hitler` e `SECRET-HITLER.ONLINE`, por serem o nome do jogo/site.
+- `Secret Hitler` e `SECRET-HITLER.FAMILIASOUSA.COM.BR`, por serem o nome do jogo/site.
 - **`Ja!` e `Nein` nas cartas de votação**, para manter a ambientação alemã.
   O complemento acessível atual, `Yes`/`No`, deve ser traduzido, mas `Ja!` e
   `Nein` permanecem.
